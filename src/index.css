@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens for the Mednevo payment / booking-confirmation screen.
+ * Values are taken from the Figma spec (payment-specs.md) so that Tailwind
+ * utilities map 1:1 onto the design system instead of arbitrary values.
+ */
+@theme {
+  /* ---- Type families ---- */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Sora', 'Inter', ui-sans-serif, sans-serif;
+  --font-nav: 'Manrope', 'Inter', ui-sans-serif, sans-serif;
+  --font-display: 'Outfit', 'Inter', ui-sans-serif, sans-serif;
+  --font-geist: 'Geist', 'Inter', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* ---- Brand ---- */
+  --color-canvas: #f3f3f4;
+  --color-brand: #5c24ff;
+  --color-brand-soft: #b18cff;
+  --color-brand-violet: #6b38d4;
+  --color-brand-tint: #eee0fc;
+  --color-brand-tint-strong: #e1e0ff;
+  --color-brand-line: #daccf6;
+
+  /* ---- Ink ---- */
+  --color-ink: #0a2540;
+  --color-ink-body: #464555;
+  --color-ink-label: #424754;
+  --color-ink-heading: #464554;
+  --color-ink-title: #1d1a23;
+  --color-ink-card: #0b1c30;
+  --color-ink-meta: #475569;
+  --color-ink-soft: #64748b;
+  --color-ink-strong: #1e293b;
+  --color-ink-nav: #232c2b;
+  --color-ink-muted: #5b5b5b;
+  --color-ink-placeholder: #8c8c8c;
+
+  /* ---- Status ---- */
+  --color-success-bg: #ecfdf5;
+  --color-success-line: #d1fae5;
+  --color-success-text: #047857;
+  --color-saved-bg: #dcfce7;
+  --color-saved-text: #15803d;
+  --color-info-bg: #eff6ff;
+  --color-info-line: #dbeafe;
+  --color-info-text: #1d4ed8;
+  --color-accent-cyan: #00668a;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* The layout is fluid at every breakpoint — nothing should scroll sideways. */
+    overflow-x: hidden;
+  }
+
+  /* Accessible, brand-consistent keyboard focus for every interactive element. */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}

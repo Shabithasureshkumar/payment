@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="heroCard" x1="60" y1="34" x2="176" y2="164" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EFE9FF"/>
+    </linearGradient>
+    <linearGradient id="heroSleeve" x1="0" y1="150" x2="70" y2="212" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4FA8F7"/>
+      <stop offset="1" stop-color="#1F6FE0"/>
+    </linearGradient>
+    <linearGradient id="heroSleeve2" x1="164" y1="14" x2="216" y2="76" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4FA8F7"/>
+      <stop offset="1" stop-color="#1F6FE0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- booking / receipt card -->
+  <g>
+    <rect x="56" y="30" width="112" height="146" rx="12" fill="url(#heroCard)"/>
+    <rect x="56" y="30" width="112" height="146" rx="12" stroke="#D8C9FF" stroke-width="2"/>
+    <rect x="70" y="46" width="34" height="34" rx="9" fill="#5C24FF" opacity="0.16"/>
+    <path d="M79 63.5 L85 69.5 L96 56.5" stroke="#5C24FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="112" y="52" width="42" height="7" rx="3.5" fill="#5C24FF" opacity="0.35"/>
+    <rect x="112" y="66" width="30" height="7" rx="3.5" fill="#5C24FF" opacity="0.2"/>
+    <rect x="70" y="94" width="84" height="8" rx="4" fill="#2C2140" opacity="0.18"/>
+    <rect x="70" y="110" width="66" height="8" rx="4" fill="#2C2140" opacity="0.13"/>
+    <rect x="70" y="126" width="74" height="8" rx="4" fill="#2C2140" opacity="0.13"/>
+    <rect x="70" y="148" width="46" height="12" rx="6" fill="#5C24FF" opacity="0.5"/>
+  </g>
+
+  <!-- green "next / confirm" pill -->
+  <g>
+    <circle cx="32" cy="104" r="24" fill="#2FD07A"/>
+    <path d="M24 104h16m-6-6 6 6-6 6" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- hand reaching from bottom left -->
+  <g>
+    <path d="M18 214c-6-20 2-38 20-46l30-13 11 22-26 12c-6 3-9 9-8 15l3 10z" fill="url(#heroSleeve)"/>
+    <path d="M60 150c8-4 17-6 26-5l24 3c6 1 9 6 8 11s-6 8-12 8l-19-1 6 5c5 4 5 10 1 14s-10 4-15 1l-25-17z" fill="#F0B08A"/>
+    <path d="M62 154c7-3 14-4 22-4" stroke="#D9906A" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- hand reaching from top right -->
+  <g>
+    <path d="M206 8c8 19 3 38-14 48l-28 16-13-21 25-14c6-3 8-10 6-16l-4-9z" fill="url(#heroSleeve2)"/>
+    <path d="M166 68c-8 5-17 8-26 8l-24-1c-6 0-10-5-9-10s5-8 11-9l19-1-6-4c-5-4-6-10-2-14s10-5 15-2l26 14z" fill="#F0B08A"/>
+    <path d="M164 66c-7 3-14 5-22 5" stroke="#D9906A" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>
