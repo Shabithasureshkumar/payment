@@ -1,16 +1,18 @@
-import { ShieldCheck } from 'lucide-react'
+import { Loader2, ShieldCheck } from 'lucide-react'
 import { formatCurrency } from '../data/paymentData'
 import type { PaymentSummary } from '../types/payment'
 
 interface PaymentSummaryCardProps {
   summary: PaymentSummary
   onConfirm: () => void
-  confirmed: boolean
+  isSubmitting?: boolean
+  confirmed?: boolean
 }
 
 export function PaymentSummaryCard({
   summary,
   onConfirm,
+  isSubmitting,
   confirmed,
 }: PaymentSummaryCardProps) {
   return (
@@ -18,16 +20,12 @@ export function PaymentSummaryCard({
       aria-labelledby="payment-summary-heading"
       className="
         flex flex-col
-        rounded-[20px]
-        border border-white/40
-        bg-white/70
+        rounded-[24px]
+        border border-white/60
+        bg-white
         p-5
-        shadow-[0_9px_37px_rgba(79,70,229,0.05)]
-        backdrop-blur-xl
-
-        sm:rounded-[24px]
+        shadow-[0_8px_30px_rgba(79,70,229,0.06)]
         sm:p-6
-
         lg:p-7
       "
     >
@@ -38,9 +36,8 @@ export function PaymentSummaryCard({
           font-heading
           text-[17px]
           leading-[24px]
-          font-semibold
+          font-bold
           text-ink
-
           sm:text-[18px]
           sm:leading-[25px]
         "
@@ -48,24 +45,24 @@ export function PaymentSummaryCard({
         Payment Summary
       </h2>
 
-      {/* FEES */}
-      <dl className="mt-5 flex flex-col gap-3.5 sm:gap-4">
+      {/* FEES LIST */}
+      <dl className="mt-4 flex flex-col gap-3 sm:gap-3.5">
         {summary.lines.map((line) => (
           <div
             key={line.id}
-            className="flex min-w-0 items-center justify-between gap-5"
+            className="flex min-w-0 items-center justify-between gap-4"
           >
             <dt
               className={`
                 min-w-0
                 font-sans
-                text-[12px]
+                text-[12.5px]
                 leading-[18px]
-                sm:text-[13px]
-                sm:leading-[19px]
+                sm:text-[13.5px]
+                sm:leading-[20px]
                 ${
                   line.isDiscount
-                    ? 'text-brand-violet'
+                    ? 'font-semibold text-brand'
                     : 'text-ink-body'
                 }
               `}
@@ -77,14 +74,14 @@ export function PaymentSummaryCard({
               className={`
                 shrink-0
                 font-sans
-                text-[12px]
+                text-[12.5px]
                 leading-[18px]
-                font-medium
-                sm:text-[13px]
-                sm:leading-[19px]
+                font-bold
+                sm:text-[13.5px]
+                sm:leading-[20px]
                 ${
                   line.isDiscount
-                    ? 'text-brand-violet'
+                    ? 'text-brand'
                     : 'text-ink'
                 }
               `}
@@ -96,10 +93,10 @@ export function PaymentSummaryCard({
           </div>
         ))}
 
-        {/* TOTAL */}
+        {/* TOTAL TO PAY ROW */}
         <div
           className="
-            mt-1
+            mt-1.5
             flex
             items-end
             justify-between
@@ -113,86 +110,101 @@ export function PaymentSummaryCard({
             <dt
               className="
                 font-sans
-                text-[10px]
-                leading-[15px]
-                font-semibold
-                tracking-[0.06em]
-                text-ink-body
+                text-[10.5px]
+                leading-[14px]
+                font-bold
+                tracking-[0.08em]
+                text-ink-label
                 uppercase
-
                 sm:text-[11px]
               "
             >
-              Total to pay
+              TOTAL TO PAY
             </dt>
 
             <dd
               className="
                 font-heading
-                text-[17px]
-                leading-[23px]
-                font-semibold
+                text-[19px]
+                leading-[24px]
+                font-bold
+                tracking-tight
                 text-ink
-
-                sm:text-[18px]
+                sm:text-[21px]
               "
             >
               {formatCurrency(summary.total)}
             </dd>
           </div>
 
-          <span
-            className="
-              shrink-0
-              rounded-[8px]
-              bg-saved-bg
-              px-2.5
-              py-1
-              font-sans
-              text-[10px]
-              leading-[14px]
-              font-medium
-              text-saved-text
-              uppercase
-
-              sm:text-[11px]
-            "
-          >
-            Saved {formatCurrency(summary.saved)}
-          </span>
+          {summary.saved > 0 && (
+            <span
+              className="
+                shrink-0
+                rounded-[8px]
+                bg-[#DCFCE7]
+                px-3
+                py-1.5
+                font-sans
+                text-[10px]
+                leading-[14px]
+                font-bold
+                tracking-[0.03em]
+                text-[#15803D]
+                uppercase
+                sm:text-[11px]
+              "
+            >
+              SAVED {formatCurrency(summary.saved)}
+            </span>
+          )}
         </div>
       </dl>
 
-      {/* CONFIRM */}
+      {/* CONFIRM APPOINTMENT CTA */}
       <div className="mt-6 flex flex-col gap-3">
         <button
           type="button"
           onClick={onConfirm}
+          disabled={isSubmitting}
           aria-live="polite"
           className="
+            flex
             h-[52px]
             w-full
-            rounded-[13px]
+            items-center
+            justify-center
+            gap-2
+            rounded-[14px]
             bg-[linear-gradient(91deg,#A36DFD_0%,#6D35FE_76%,#5C24FF_100%)]
             font-sans
             text-[15px]
             leading-[20px]
             font-bold
             text-white
-            shadow-[0_10px_28px_rgba(92,36,255,0.25)]
+            shadow-[0_10px_28px_rgba(92,36,255,0.28)]
             transition
             hover:brightness-105
-            active:brightness-95
-
-            sm:h-[56px]
+            active:scale-[0.99]
+            disabled:opacity-75
+            disabled:cursor-not-allowed
+            sm:h-[54px]
             sm:text-[16px]
           "
         >
-          {confirmed
-            ? 'Appointment Confirmed'
-            : 'Confirm Appointment'}
+          {isSubmitting ? (
+            <>
+              <Loader2 className="size-5 animate-spin text-white" />
+              <span>Processing Payment...</span>
+            </>
+          ) : confirmed ? (
+            'Appointment Confirmed'
+          ) : (
+            'Confirm Appointment'
+          )}
         </button>
 
+        {/* SECURITY FOOTER NOTE */}
         <p
           className="
             flex
@@ -200,19 +212,19 @@ export function PaymentSummaryCard({
             justify-center
             gap-1.5
             font-sans
-            text-[10px]
+            text-[10.5px]
             leading-[15px]
-            text-ink-body
-
+            font-medium
+            text-ink-soft
             sm:text-[11px]
           "
         >
           <ShieldCheck
-            className="size-[13px] shrink-0"
-            strokeWidth={1.8}
+            className="size-[14px] shrink-0 text-ink-soft"
+            strokeWidth={2}
             aria-hidden="true"
           />
-          Bank-level encryption &amp; HIPAA compliant
+          <span>Bank-level encryption &amp; HIPAA compliant</span>
         </p>
       </div>
     </section>

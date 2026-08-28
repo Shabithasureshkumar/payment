@@ -11,43 +11,37 @@ export function HeroBanner({
 }: HeroBannerProps) {
   return (
     <section
+      aria-labelledby="hero-heading"
       className="
         relative
         flex
         w-full
         items-center
+        justify-between
         overflow-hidden
-        rounded-[20px]
+        rounded-[22px]
         bg-[linear-gradient(94deg,#B18CFF_0%,#5C24FF_100%)]
-        px-5
-        py-4
-
-        sm:py-[18px]
-
-        lg:h-[113px]
-        lg:max-w-[512px]
-        lg:rounded-[25px]
-        lg:px-[23px]
-        lg:py-[20px]
+        p-4
+        shadow-[0_8px_24px_rgba(92,36,255,0.18)]
+        sm:p-5
+        lg:px-6
+        lg:py-4
       "
-      aria-labelledby="hero-heading"
     >
-      <div className="flex min-w-0 max-w-[68%] flex-col gap-[3px]">
+      <div className="flex min-w-0 max-w-[66%] flex-col gap-1 sm:gap-1.5">
         <h1
           id="hero-heading"
           className="
             font-heading
-            text-[21px]
-            leading-[25px]
+            text-[19px]
+            leading-[24px]
             font-bold
-            tracking-[-0.5px]
+            tracking-[-0.4px]
             text-white
-
-            sm:text-[23px]
-
-            lg:text-[25px]
-            lg:leading-[29px]
-            lg:tracking-[-1px]
+            sm:text-[22px]
+            sm:leading-[27px]
+            lg:text-[23px]
+            lg:leading-[28px]
           "
         >
           {title}
@@ -55,39 +49,33 @@ export function HeroBanner({
 
         <p
           className="
-            max-w-[330px]
             font-heading
             text-[10px]
             leading-[14px]
             font-normal
             text-white/90
-
             sm:text-[11px]
             sm:leading-[15px]
-
-            lg:text-[11px]
-            lg:leading-[16px]
           "
         >
           {subtitle}
         </p>
       </div>
 
-      <img
-        src={heroIllustration}
-        alt=""
-        aria-hidden="true"
-        className="
-          ml-auto
-          size-[72px]
-          shrink-0
-          object-contain
-
-          sm:size-[82px]
-
-          lg:size-[100px]
-        "
-      />
+      <div className="relative shrink-0">
+        <img
+          src={heroIllustration}
+          alt=""
+          aria-hidden="true"
+          className="
+            size-[70px]
+            object-contain
+            drop-shadow-sm
+            sm:size-[80px]
+            lg:size-[86px]
+          "
+        />
+      </div>
     </section>
   )
 }

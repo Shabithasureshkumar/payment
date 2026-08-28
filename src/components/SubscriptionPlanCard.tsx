@@ -15,85 +15,80 @@ export function SubscriptionPlanCard({
       aria-labelledby="subscription-plan-heading"
       className="
         flex flex-col
-        rounded-[20px]
-        border border-brand-violet/25
+        rounded-[22px]
+        border border-brand-line/60
         bg-white
-        px-4
-        py-4
-        shadow-[0_4px_29px_rgba(0,0,0,0.05)]
-
-        sm:rounded-[21px]
-        sm:px-4
-        sm:py-5
+        p-4
+        shadow-[0_4px_24px_rgba(0,0,0,0.03)]
+        sm:p-5
       "
     >
       <h2
         id="subscription-plan-heading"
         className="
           font-heading
-          text-[15px]
+          text-[14px]
           leading-[20px]
-          font-semibold
-          text-ink-muted
-
-          sm:text-[16px]
-          sm:leading-[21px]
+          font-bold
+          text-ink-heading
+          sm:text-[15px]
         "
       >
         Subscription Plan
       </h2>
 
-      <div className="mt-3 flex items-center gap-3">
-        <span
-          className="
-            flex
-            size-[46px]
-            shrink-0
-            items-center
-            justify-center
-            rounded-[12px]
-            bg-brand-tint
-            text-brand-violet
-
-            sm:size-[50px]
-          "
-        >
-          <Award
-            className="size-[23px] sm:size-[25px]"
-            strokeWidth={1.7}
-            aria-hidden="true"
-          />
-        </span>
-
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+      <div className="mt-3 flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           <span
             className="
-              truncate
-              font-heading
-              text-[14px]
-              leading-[19px]
-              font-medium
-              text-brand-violet
-
-              sm:text-[15px]
+              flex
+              size-[46px]
+              shrink-0
+              items-center
+              justify-center
+              rounded-[14px]
+              bg-[#EFE8FF]
+              text-brand
+              shadow-sm
+              sm:size-[48px]
             "
           >
-            {plan.name}
+            <Award
+              className="size-[24px]"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
           </span>
 
-          <span
-            className="
-              truncate
-              font-sans
-              text-[10px]
-              leading-[15px]
-              text-brand-violet
+          <div className="flex min-w-0 flex-col">
+            <span
+              className="
+                truncate
+                font-heading
+                text-[14px]
+                leading-[19px]
+                font-bold
+                text-brand
+                sm:text-[15px]
+              "
+            >
+              {plan.name}
+            </span>
 
-              sm:text-[11px]
-            "
-          >
-            {plan.status}
-          </span>
+            <span
+              className="
+                truncate
+                font-sans
+                text-[11px]
+                leading-[15px]
+                font-medium
+                text-[#6B38D4]
+                sm:text-[11.5px]
+              "
+            >
+              {plan.status}
+            </span>
+          </div>
         </div>
 
         <button
@@ -102,20 +97,18 @@ export function SubscriptionPlanCard({
           className="
             h-[34px]
             shrink-0
-            rounded-[8px]
-            border border-brand-violet/15
-            bg-brand-violet/15
-            px-3
+            rounded-[9px]
+            border border-brand/15
+            bg-[#EFE8FF]
+            px-3.5
             font-sans
-            text-[10px]
-            leading-[14px]
-            font-semibold
-            text-brand-violet
+            text-[11px]
+            font-bold
+            text-brand
             transition
-            hover:bg-brand-violet/25
-
-            sm:w-[80px]
-            sm:text-[11px]
+            hover:bg-[#E4D9FF]
+            active:scale-95
+            sm:text-[11.5px]
           "
         >
           Change

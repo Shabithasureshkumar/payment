@@ -15,11 +15,6 @@ interface PaymentOptionShellProps {
   children?: ReactNode
 }
 
-/**
- * Shared chrome for every payment option: a full-width clickable header row,
- * an optional always-on preview, and a body shown only while selected. Only the
- * selected option carries the active purple border.
- */
 export function PaymentOptionShell({
   id,
   label,
@@ -34,28 +29,51 @@ export function PaymentOptionShell({
   const isPanel = variant === 'panel'
 
   const surface = selected
-    ? 'border-2 border-[#5E00BD]/40 bg-white/60'
+    ? 'border-2 border-[#6028F4] bg-[#FAF8FF]'
     : isPanel
-      ? 'border-2 border-[#727785]/10 bg-[#FAFAFA]/[0.88]'
-      : 'border-2 border-[#727785]/10 bg-white/25'
+      ? 'border border-[#E5E2F0] bg-[#FAFAFA]'
+      : 'border border-[#E5E2F0] bg-white'
 
   return (
     <div
-      className={`${isPanel ? 'rounded-[16px] p-4' : 'rounded-[12px] px-3 py-[12px]'} ${surface} transition-colors`}
+      className={`
+        rounded-[16px]
+        ${isPanel ? 'p-3.5 sm:p-4' : 'px-3.5 py-3'}
+        ${surface}
+        transition-all
+        duration-200
+      `}
     >
       <button
         type="button"
         onClick={onSelect}
         aria-expanded={children ? selected : undefined}
         aria-controls={children ? panelId : undefined}
-        className="flex w-full items-center justify-between gap-3 text-left"
+        className="flex w-full items-center justify-between gap-3 text-left focus:outline-none"
       >
         <span className="flex items-center gap-3">
-          <span className="flex shrink-0 items-center justify-center text-ink-heading">{icon}</span>
           <span
-            className={`font-sans text-ink-heading ${
-              isPanel ? 'text-[15px] font-bold sm:text-[16px]' : 'text-[14px] font-medium'
-            }`}
+            className={`
+              flex
+              size-6
+              shrink-0
+              items-center
+              justify-center
+              ${selected ? 'text-[#6028F4]' : 'text-ink-heading'}
+            `}
+          >
+            {icon}
+          </span>
+          <span
+            className={`
+              font-sans
+              text-ink-heading
+              ${
+                isPanel
+                  ? 'text-[14px] font-bold sm:text-[15px]'
+                  : 'text-[13.5px] font-semibold sm:text-[14px]'
+              }
+            `}
           >
             {label}
           </span>
@@ -63,21 +81,33 @@ export function PaymentOptionShell({
 
         {isPanel ? (
           selected ? (
-            <ChevronUp className="size-[18px] shrink-0 text-ink-heading" aria-hidden="true" />
+            <ChevronUp
+              className="size-[18px] shrink-0 text-ink-heading"
+              aria-hidden="true"
+            />
           ) : (
-            <ChevronDown className="size-[18px] shrink-0 text-ink-heading" aria-hidden="true" />
+            <ChevronDown
+              className="size-[18px] shrink-0 text-ink-heading"
+              aria-hidden="true"
+            />
           )
         ) : selected ? (
-          <ChevronDown className="size-[18px] shrink-0 text-ink-heading" aria-hidden="true" />
+          <ChevronDown
+            className="size-[18px] shrink-0 text-ink-heading"
+            aria-hidden="true"
+          />
         ) : (
-          <ChevronRight className="size-[18px] shrink-0 text-ink-heading" aria-hidden="true" />
+          <ChevronRight
+            className="size-[18px] shrink-0 text-ink-heading"
+            aria-hidden="true"
+          />
         )}
       </button>
 
-      {preview && <div className="pt-3">{preview}</div>}
+      {preview && <div className="pt-2.5">{preview}</div>}
 
       {children && selected && (
-        <div id={panelId} className="pt-4">
+        <div id={panelId} className="mt-3.5 border-t border-[#E8E4F5] pt-3.5">
           {children}
         </div>
       )}

@@ -8,8 +8,8 @@ interface BookingDetailsCardProps {
 }
 
 const tagTone = {
-  success: 'bg-success-bg border-success-line text-success-text',
-  info: 'bg-info-bg border-info-line text-info-text',
+  success: 'bg-[#ECFDF5] border-[#A7F3D0]/70 text-[#059669]',
+  info: 'bg-[#EFF6FF] border-[#BFDBFE]/70 text-[#2563EB]',
 } as const
 
 export function BookingDetailsCard({
@@ -21,17 +21,12 @@ export function BookingDetailsCard({
       aria-labelledby="booking-details-heading"
       className="
         flex flex-col
-        rounded-[20px]
-        border border-brand-line/70
-        bg-white/70
+        rounded-[22px]
+        border border-brand-line/60
+        bg-white
         p-4
-        shadow-[0_6px_26px_rgba(31,38,135,0.05)]
-        backdrop-blur-lg
-
-        sm:rounded-[22px]
+        shadow-[0_4px_24px_rgba(31,38,135,0.04)]
         sm:p-5
-
-        lg:p-5
       "
     >
       {/* HEADER */}
@@ -42,11 +37,9 @@ export function BookingDetailsCard({
             font-heading
             text-[14px]
             leading-[20px]
-            font-semibold
-            text-ink-card
-
+            font-bold
+            text-ink-title
             sm:text-[15px]
-            sm:leading-[21px]
           "
         >
           Booking Details
@@ -56,49 +49,44 @@ export function BookingDetailsCard({
           className="
             flex shrink-0 items-center gap-1.5
             rounded-full
-            bg-brand-tint-strong
+            bg-[#EFE8FF]
             px-2.5
             py-1
             font-sans
             text-[9px]
             leading-[13px]
             font-semibold
-            text-brand-violet
-
+            text-brand
             sm:text-[10px]
           "
         >
           <Video
             className="size-3"
-            strokeWidth={2}
+            strokeWidth={2.2}
             aria-hidden="true"
           />
           {doctor.consultationType}
         </span>
       </div>
 
-      {/* DOCTOR */}
+      {/* DOCTOR INFO ROW */}
       <div
         className="
-          mt-4
+          mt-3.5
           flex items-center
           gap-3
-
-          sm:mt-[14px]
-          sm:gap-4
+          sm:gap-3.5
         "
       >
         <div
           className="
-            size-[72px]
+            size-[70px]
             shrink-0
             overflow-hidden
-            rounded-[15px]
-            border border-white/50
-            bg-[#D4BBFF]/30
-
-            sm:size-[86px]
-            sm:rounded-[16px]
+            rounded-[16px]
+            border border-black/[0.06]
+            bg-brand-tint/40
+            sm:size-[80px]
           "
         >
           <img
@@ -108,21 +96,19 @@ export function BookingDetailsCard({
           />
         </div>
 
-        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-          {/* NAME */}
-          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+        <div className="flex min-w-0 flex-1 flex-col gap-1 sm:gap-1.5">
+          {/* NAME + BADGE */}
+          <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
             <h3
               className="
                 min-w-0
                 font-sans
-                text-[16px]
-                leading-[21px]
-                font-semibold
+                text-[15px]
+                leading-[20px]
+                font-bold
                 tracking-[-0.2px]
                 text-ink-title
-
-                sm:text-[17px]
-                sm:leading-[22px]
+                sm:text-[16px]
               "
             >
               {doctor.name}
@@ -132,17 +118,16 @@ export function BookingDetailsCard({
               className="
                 shrink-0
                 rounded-full
-                bg-[#3EBDFB]/20
+                bg-[#E0F4FE]
                 px-2
-                py-[3px]
+                py-[2px]
                 font-sans
                 text-[7.5px]
                 leading-[10px]
                 font-bold
-                tracking-[0.55px]
-                text-accent-cyan
+                tracking-[0.4px]
+                text-[#0284C7]
                 uppercase
-
                 sm:text-[8px]
               "
             >
@@ -151,89 +136,38 @@ export function BookingDetailsCard({
           </div>
 
           {/* META + RATING */}
-          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="flex items-center gap-1.5">
-              <span
-                className="
-                  font-sans
-                  text-[9.5px]
-                  leading-[14px]
-                  font-medium
-                  text-ink-meta
-
-                  sm:text-[10px]
-                "
-              >
-                {doctor.department}
-              </span>
-
-              <span
-                aria-hidden="true"
-                className="text-[9px] text-ink-meta/60"
-              >
-                •
-              </span>
-
-              <span
-                className="
-                  font-sans
-                  text-[9.5px]
-                  leading-[14px]
-                  text-ink-meta
-
-                  sm:text-[10px]
-                "
-              >
-                {doctor.experience}
-              </span>
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span className="flex items-center gap-1.5 font-sans text-[9px] leading-[14px] text-ink-meta sm:text-[10px]">
+              <span className="font-medium text-ink-label">{doctor.department}</span>
+              <span aria-hidden="true" className="text-ink-meta/40">•</span>
+              <span>{doctor.experience}</span>
             </span>
 
             <span className="flex items-center gap-1">
               <StarRating value={doctor.rating} />
-
-              <span
-                className="
-                  font-sans
-                  text-[9.5px]
-                  leading-[14px]
-                  font-bold
-                  text-ink-strong
-
-                  sm:text-[10px]
-                "
-              >
+              <span className="font-sans text-[9.5px] font-bold text-ink-strong sm:text-[10px]">
                 {doctor.rating}
               </span>
-
-              <span
-                className="
-                  font-sans
-                  text-[8.5px]
-                  leading-[13px]
-                  text-ink-soft
-
-                  sm:text-[9px]
-                "
-              >
+              <span className="font-sans text-[8.5px] text-ink-soft sm:text-[9px]">
                 ({doctor.reviewCount} reviews)
               </span>
             </span>
           </div>
 
           {/* TAGS */}
-          <ul className="flex flex-wrap items-center gap-1.5">
+          <ul className="flex flex-wrap items-center gap-1.5 pt-0.5">
             {doctor.tags.map((tag) => (
               <li
                 key={tag.label}
                 className={`
-                  rounded-[4px]
+                  rounded-[5px]
                   border
                   px-2
-                  py-[2px]
+                  py-[1.5px]
                   font-sans
                   text-[8px]
                   leading-[12px]
-                  font-medium
+                  font-semibold
                   ${tagTone[tag.tone]}
                 `}
               >
@@ -244,33 +178,33 @@ export function BookingDetailsCard({
         </div>
       </div>
 
-      {/* EDIT */}
+      {/* EDIT BUTTON */}
       <button
         type="button"
         onClick={onEditBooking}
         className="
-          mt-4
+          mt-3.5
           flex h-[36px] w-full
           items-center justify-center
           gap-1.5
           rounded-[12px]
-          border border-[#5C24FF]/[0.12]
-          bg-[linear-gradient(180deg,rgba(163,116,250,0.24)_0%,rgba(92,36,255,0.24)_100%)]
+          border border-brand/20
+          bg-[linear-gradient(180deg,rgba(163,116,250,0.18)_0%,rgba(92,36,255,0.18)_100%)]
           font-heading
-          text-[11px]
+          text-[11.5px]
           leading-[16px]
           font-semibold
           text-brand
           transition
-          hover:brightness-[0.97]
-
+          hover:bg-[linear-gradient(180deg,rgba(163,116,250,0.25)_0%,rgba(92,36,255,0.25)_100%)]
+          active:scale-[0.99]
           sm:h-[38px]
           sm:text-[12px]
         "
       >
         <Pencil
           className="size-3"
-          strokeWidth={2}
+          strokeWidth={2.2}
           aria-hidden="true"
         />
         Edit Booking Status

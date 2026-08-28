@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { BookingDetailsCard } from '../components/BookingDetailsCard'
 import {
   DashboardNavigation,
@@ -6,74 +5,83 @@ import {
 } from '../components/DashboardNavigation'
 import { DoctorHeader } from '../components/DoctorHeader'
 import { HeroBanner } from '../components/HeroBanner'
+import { BookingSuccessModal } from '../components/modals/BookingSuccessModal'
+import { ChangePlanModal } from '../components/modals/ChangePlanModal'
+import { EditBookingModal } from '../components/modals/EditBookingModal'
 import { PaymentMethodCard } from '../components/PaymentMethodCard'
 import { PaymentSummaryCard } from '../components/PaymentSummaryCard'
 import { PromoCodeCard } from '../components/PromoCodeCard'
 import { SubscriptionPlanCard } from '../components/SubscriptionPlanCard'
-import {
-  bookedDoctor,
-  currentUser,
-  navItems,
-  paymentSummary,
-  subscriptionPlan,
-} from '../data/paymentData'
-import type {
-  CardDetails,
-  PaymentMethodId,
-  PromoCode,
-} from '../types/payment'
-
-const initialCard: CardDetails = {
-  number: '4242 4242 4242 4242',
-  expiry: '12/28',
-  cvv: '123',
-  holder: 'Alex Johnson',
-}
-
-const initialPromo: PromoCode = {
-  code: 'HEALTH20',
-  discount: 20,
-  applied: true,
-}
+import { currentUser, navItems } from '../data/paymentData'
+import { usePaymentBooking } from '../hooks/usePaymentBooking'
 
 export function PaymentPage() {
-  const [activeNav, setActiveNav] = useState('dashboard')
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const {
+    activeNav,
+    setActiveNav,
+    mobileMenuOpen,
+    setMobileMenuOpen,
 
-  const [selectedMethod, setSelectedMethod] =
-    useState<PaymentMethodId>('card')
+    // Doctor
+    doctor,
+    isEditBookingOpen,
+    setIsEditBookingOpen,
+    handleUpdateDoctorBooking,
 
-  const [card, setCard] =
-    useState<CardDetails>(initialCard)
+    // Plan
+    selectedPlan,
+    isChangePlanOpen,
+    setIsChangePlanOpen,
+    handleSelectPlan,
 
-  const [promo, setPromo] =
-    useState<PromoCode>(initialPromo)
+    // Promo
+    promo,
+    promoInput,
+    setPromoInput,
+    promoError,
+    isApplyingPromo,
+    handleApplyPromo,
+    handleRemovePromo,
 
-  const [promoInput, setPromoInput] = useState('')
-  const [confirmed, setConfirmed] = useState(false)
-  const [statusMessage, setStatusMessage] = useState('')
+    // Payment Methods
+    selectedMethod,
+    setSelectedMethod,
 
-  function handleNavSelect(id: string) {
-    setActiveNav(id)
-    setMobileMenuOpen(false)
-  }
+    // Card Details
+    card,
+    cardErrors,
+    cardBrand,
+    showCvv,
+    setShowCvv,
+    handleCardChange,
 
-  function handleApplyPromo() {
-    const code = promoInput.trim()
+    // UPI
+    selectedUpiProvider,
+    setSelectedUpiProvider,
+    upiId,
+    setUpiId,
+    upiError,
 
-    if (!code) return
+    // Bank & Wallet
+    selectedBank,
+    setSelectedBank,
+    selectedWallet,
+    setSelectedWallet,
 
-    setPromo({
-      code,
-      discount: initialPromo.discount,
-      applied: true,
-    })
+    // Summary Calculations
+    paymentSummary,
 
-    setStatusMessage(`Promo code ${code} applied.`)
-  }
+    // Confirmation
+    isSubmitting,
+    confirmedAppointment,
+    isSuccessModalOpen,
+    setIsSuccessModalOpen,
+    handleConfirmAppointment,
+    statusMessage,
+  } = usePaymentBooking()
 
   return (
-    <div className="min-h-screen bg-canvas">
+    <div className="min-h-screen bg-[#F3F3F4] text-ink antialiased selection:bg-brand-tint selection:text-brand">
       {/* =====================================================
           PAGE CONTAINER
          ===================================================== */}
@@ -81,179 +89,166 @@ export function PaymentPage() {
         className="
           mx-auto
           w-full
-          max-w-[1440px]
-          px-4
-          py-4
+          max-w-[1360px]
+          px-3.5
+          py-3.5
           sm:px-6
-          lg:px-6
-          lg:py-5
+          sm:py-5
+          lg:px-8
+          lg:py-6
         "
       >
         {/* ===================================================
-            HEADER
+            TOP HEADER BAR
            =================================================== */}
-        <header>
-          <div className="flex items-center justify-between gap-4 lg:gap-[30px]">
-            {/* Navigation position adjustment */}
-            <div className="lg:-ml-[15px]">
+        <header className="relative">
+          <div className="flex items-center justify-between gap-3 sm:gap-6">
+            {/* Nav pills */}
+            <div>
               <DashboardNavigation
                 items={navItems}
                 activeId={activeNav}
-                onSelect={handleNavSelect}
+                onSelect={(id) => {
+                  setActiveNav(id)
+                  setMobileMenuOpen(false)
+                }}
                 mobileMenuOpen={mobileMenuOpen}
-                onToggleMobileMenu={() =>
-                  setMobileMenuOpen((open) => !open)
-                }
+                onToggleMobileMenu={() => setMobileMenuOpen((open) => !open)}
               />
             </div>
 
+            {/* Utility actions + Profile */}
             <DoctorHeader user={currentUser} />
           </div>
 
+          {/* Mobile Drawer Menu */}
           <MobileNavigationPanel
             items={navItems}
             activeId={activeNav}
-            onSelect={handleNavSelect}
+            onSelect={(id) => {
+              setActiveNav(id)
+              setMobileMenuOpen(false)
+            }}
             open={mobileMenuOpen}
+            onClose={() => setMobileMenuOpen(false)}
           />
         </header>
 
         {/* ===================================================
-            MAIN CONTENT
+            MAIN CONTENT AREA
            =================================================== */}
-        <main className="mt-5 lg:mt-6">
-          {/* Hero */}
-          <HeroBanner
-            title="Booking confirmation"
-            subtitle="Consult and get better with top specialists powered by AI"
-          />
-
-          {/* =================================================
-              MAIN TWO COLUMN LAYOUT
-             ================================================= */}
+        <main className="mt-4 sm:mt-5 lg:mt-6">
           <div
             className="
-              mt-4
               flex
               flex-col
-              gap-3
-
+              gap-4
               lg:flex-row
               lg:items-start
-              lg:gap-[11px]
+              lg:gap-5
             "
           >
             {/* =================================================
-                LEFT COLUMN
+                LEFT COLUMN (Hero + Booking Details + Payment Methods)
                ================================================= */}
             <div
               className="
-                contents
-
-                lg:flex
-                lg:w-[40.6%]
-                lg:min-w-0
-                lg:flex-col
-                lg:gap-[20px]
+                flex
+                w-full
+                flex-col
+                gap-4
+                lg:w-[41%]
+                lg:shrink-0
+                lg:gap-4
               "
             >
-              {/* Booking Details */}
-              <div className="order-1 min-w-0 lg:order-none">
-                <BookingDetailsCard
-                  doctor={bookedDoctor}
-                  onEditBooking={() =>
-                    setStatusMessage(
-                      'Booking status is now editable.',
-                    )
-                  }
-                />
-              </div>
+              {/* 1. Hero Banner */}
+              <HeroBanner
+                title="Booking confirmation"
+                subtitle="Consult and get better with top specialists powered by AI"
+              />
 
-              {/* Payment Method */}
-              <div className="order-3 min-w-0 lg:order-none">
-                <PaymentMethodCard
-                  selectedMethod={selectedMethod}
-                  onSelectMethod={setSelectedMethod}
-                  card={card}
-                  onCardChange={(patch) =>
-                    setCard((current) => ({
-                      ...current,
-                      ...patch,
-                    }))
-                  }
-                />
-              </div>
+              {/* 2. Doctor Booking Details Card */}
+              <BookingDetailsCard
+                doctor={doctor}
+                onEditBooking={() => setIsEditBookingOpen(true)}
+              />
+
+              {/* 3. Payment Method Card */}
+              <PaymentMethodCard
+                selectedMethod={selectedMethod}
+                onSelectMethod={setSelectedMethod}
+                card={card}
+                onCardChange={handleCardChange}
+                cardErrors={cardErrors}
+                cardBrand={cardBrand}
+                showCvv={showCvv}
+                onToggleShowCvv={() => setShowCvv((prev) => !prev)}
+                selectedUpiProvider={selectedUpiProvider}
+                onSelectUpiProvider={setSelectedUpiProvider}
+                upiId={upiId}
+                onChangeUpiId={setUpiId}
+                upiError={upiError}
+                selectedBank={selectedBank}
+                onSelectBank={setSelectedBank}
+                selectedWallet={selectedWallet}
+                onSelectWallet={setSelectedWallet}
+              />
             </div>
 
             {/* =================================================
-                RIGHT COLUMN
+                RIGHT COLUMN (Promo + Plan + Payment Summary)
                ================================================= */}
             <div
               className="
-                contents
-
-                lg:flex
-                lg:w-[58.6%]
-                lg:min-w-0
-                lg:flex-col
-                lg:gap-[23px]
+                flex
+                w-full
+                flex-1
+                flex-col
+                gap-4
+                lg:gap-4
               "
             >
-              {/* Promo + Subscription */}
+              {/* Top Row: Promo Code + Subscription Plan */}
               <div
                 className="
-                  order-2
-                  flex
-                  min-w-0
-                  flex-col
-                  gap-3
-
-                  lg:order-none
-                  lg:flex-row
-                  lg:gap-[19px]
+                  grid
+                  grid-cols-1
+                  gap-3.5
+                  sm:grid-cols-2
+                  sm:gap-4
                 "
               >
-                {/* Promo */}
-                <div className="min-w-0 lg:w-[48.5%]">
-                  <PromoCodeCard
-                    promo={promo}
-                    value={promoInput}
-                    onValueChange={setPromoInput}
-                    onApply={handleApplyPromo}
-                  />
-                </div>
+                {/* Promo Code Card */}
+                <PromoCodeCard
+                  promo={promo}
+                  value={promoInput}
+                  onValueChange={setPromoInput}
+                  onApply={handleApplyPromo}
+                  onRemove={handleRemovePromo}
+                  error={promoError}
+                  isLoading={isApplyingPromo}
+                />
 
-                {/* Subscription */}
-                <div className="min-w-0 lg:flex-1">
-                  <SubscriptionPlanCard
-                    plan={subscriptionPlan}
-                    onChangePlan={() =>
-                      setStatusMessage(
-                        'Plan selection opened.',
-                      )
-                    }
-                  />
-                </div>
-              </div>
-
-              {/* Payment Summary */}
-              <div className="order-4 min-w-0 lg:order-none">
-                <PaymentSummaryCard
-                  summary={paymentSummary}
-                  confirmed={confirmed}
-                  onConfirm={() => {
-                    setConfirmed(true)
-                    setStatusMessage(
-                      'Your appointment has been confirmed.',
-                    )
-                  }}
+                {/* Subscription Plan Card */}
+                <SubscriptionPlanCard
+                  plan={selectedPlan}
+                  onChangePlan={() => setIsChangePlanOpen(true)}
                 />
               </div>
+
+              {/* Bottom: Payment Summary Card */}
+              <PaymentSummaryCard
+                summary={paymentSummary}
+                onConfirm={handleConfirmAppointment}
+                isSubmitting={isSubmitting}
+                confirmed={confirmedAppointment !== null}
+              />
             </div>
           </div>
         </main>
 
-        {/* Accessibility live region */}
+        {/* Accessibility Announcement Region */}
         <p
           role="status"
           aria-live="polite"
@@ -262,6 +257,29 @@ export function PaymentPage() {
           {statusMessage}
         </p>
       </div>
+
+      {/* =====================================================
+          INTERACTIVE MODALS
+         ===================================================== */}
+      <EditBookingModal
+        isOpen={isEditBookingOpen}
+        onClose={() => setIsEditBookingOpen(false)}
+        doctor={doctor}
+        onSave={handleUpdateDoctorBooking}
+      />
+
+      <ChangePlanModal
+        isOpen={isChangePlanOpen}
+        onClose={() => setIsChangePlanOpen(false)}
+        currentPlan={selectedPlan}
+        onSelectPlan={handleSelectPlan}
+      />
+
+      <BookingSuccessModal
+        isOpen={isSuccessModalOpen}
+        onClose={() => setIsSuccessModalOpen(false)}
+        appointment={confirmedAppointment}
+      />
     </div>
   )
 }
