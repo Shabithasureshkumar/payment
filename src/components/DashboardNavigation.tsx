@@ -22,9 +22,9 @@ export function DashboardNavigation({
   return (
     <>
       {/* =====================================================
-          MOBILE NAV BUTTON
+          MOBILE HAMBURGER ONLY (No Dashboard pill or inline items)
          ===================================================== */}
-      <div className="flex items-center gap-2 lg:hidden">
+      <div className="flex items-center lg:hidden">
         <button
           type="button"
           onClick={onToggleMobileMenu}
@@ -37,53 +37,31 @@ export function DashboardNavigation({
           aria-controls="mobile-navigation"
           className="
             flex
-            size-10
+            size-9
             items-center
             justify-center
-            rounded-xl
+            rounded-full
             border
-            border-black/[0.06]
+            border-black/[0.08]
             bg-white
             text-ink-nav
-            shadow-[0_2px_10px_rgba(31,38,135,0.06)]
+            shadow-sm
             transition
             hover:bg-gray-50
             active:scale-95
+            sm:size-10
           "
         >
           {mobileMenuOpen ? (
-            <X className="size-5" />
+            <X className="size-4 sm:size-5" />
           ) : (
-            <Menu className="size-5" />
+            <Menu className="size-4 sm:size-5" />
           )}
         </button>
-
-        {/* Active mobile tab indicator */}
-        <span
-          className="
-            flex
-            items-center
-            gap-2
-            rounded-xl
-            bg-[linear-gradient(135deg,#7654F6_0%,#6330F2_100%)]
-            px-3.5
-            py-2
-            text-white
-            shadow-sm
-          "
-        >
-          <LayoutGrid
-            className="size-4"
-            strokeWidth={2.3}
-          />
-          <span className="font-nav text-[13px] font-bold">
-            {items.find((i) => i.id === activeId)?.label ?? primary.label}
-          </span>
-        </span>
       </div>
 
       {/* =====================================================
-          DESKTOP NAV
+          DESKTOP NAV (Visible on lg and larger)
          ===================================================== */}
       <nav
         aria-label="Main"
@@ -220,7 +198,7 @@ export function DashboardNavigation({
 }
 
 /* =============================================================
-   MOBILE NAVIGATION PANEL
+   MOBILE NAVIGATION PANEL (DRAWER)
    ============================================================= */
 
 interface MobileNavigationPanelProps {
@@ -249,68 +227,89 @@ export function MobileNavigationPanel({
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-40 lg:hidden">
+    <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/30 backdrop-blur-sm"
+        className="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      {/* Menu Box */}
+      {/* Slide / Drop Drawer */}
       <nav
         id="mobile-navigation"
         aria-label="Mobile Navigation"
         className="
           relative
-          mx-4
+          mx-3.5
           mt-16
-          rounded-2xl
+          overflow-hidden
+          rounded-[22px]
           border
-          border-black/[0.08]
+          border-brand-line/50
           bg-white
-          p-3
-          shadow-[0_12px_36px_rgba(31,38,135,0.12)]
+          p-4
+          shadow-[0_16px_40px_rgba(31,38,135,0.15)]
+          sm:mx-6
         "
       >
-        <div className="px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-ink-soft border-b border-gray-100">
-          Navigation
+        <div className="flex items-center justify-between pb-3 border-b border-gray-100">
+          <span className="font-heading text-xs font-bold uppercase tracking-wider text-ink-label">
+            Menu Navigation
+          </span>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close menu"
+            className="flex size-7 items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:bg-gray-200 transition"
+          >
+            <X className="size-3.5" />
+          </button>
         </div>
-        <ul className="mt-1 flex flex-col gap-1">
-          {items.map((item) => (
-            <li key={item.id}>
-              <button
-                type="button"
-                onClick={() => onSelect(item.id)}
-                aria-current={activeId === item.id ? 'page' : undefined}
-                className={`
-                  w-full
-                  rounded-xl
-                  px-4
-                  py-2.5
-                  text-left
-                  font-nav
-                  text-[13px]
-                  font-semibold
-                  transition
-                  flex
-                  items-center
-                  justify-between
 
-                  ${
-                    activeId === item.id
-                      ? 'bg-[#6330F2]/10 text-[#6330F2] font-bold'
-                      : 'text-ink-nav hover:bg-black/[0.03]'
-                  }
-                `}
-              >
-                <span>{item.label}</span>
-                {activeId === item.id && (
-                  <span className="size-2 rounded-full bg-[#6330F2]" />
-                )}
-              </button>
-            </li>
-          ))}
+        <ul className="mt-3 flex flex-col gap-1.5">
+          {items.map((item) => {
+            const isActive = activeId === item.id
+            return (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  onClick={() => onSelect(item.id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`
+                    w-full
+                    rounded-xl
+                    px-4
+                    py-3
+                    text-left
+                    font-nav
+                    text-[13.5px]
+                    transition-all
+                    flex
+                    items-center
+                    justify-between
+
+                    ${
+                      isActive
+                        ? 'bg-[linear-gradient(135deg,#744FF6_0%,#6028F4_100%)] font-bold text-white shadow-sm'
+                        : 'font-semibold text-ink-nav hover:bg-gray-50'
+                    }
+                  `}
+                >
+                  <span className="flex items-center gap-2.5">
+                    {item.id === 'dashboard' && (
+                      <LayoutGrid className="size-4" strokeWidth={2.2} />
+                    )}
+                    <span>{item.label}</span>
+                  </span>
+
+                  {isActive && (
+                    <span className="size-2 rounded-full bg-white shadow-xs" />
+                  )}
+                </button>
+              </li>
+            )
+          })}
         </ul>
       </nav>
     </div>
